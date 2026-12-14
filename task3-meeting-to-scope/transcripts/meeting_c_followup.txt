@@ -1,0 +1,13 @@
+Meeting: Website Improvements Follow-Up & Scope Changes (Meeting C - Follow-up to Meeting A)
+Date: 2026-10-18
+Participants: Alex (Senior Tech Consultant), Sarah (Client - BrightSmile Local Directory), Raj (Client Ops Lead)
+
+[00:00:18] Alex: Hi Sarah and Raj, thanks for reviewing the Meeting A scope. I hear you have a few updates before we lock the final build.
+[00:00:45] Sarah: Yes, after reviewing our marketing budget yesterday, we need to make four changes to the approved baseline from Meeting A.
+[00:01:15] Sarah: First, please REMOVE the AI semantic natural-language search requirement. It's too expensive for Phase 1, and we'd rather launch faster with standard keyword, location radius, and category filters.
+[00:01:52] Raj: Second, we want to MODIFY the mobile UX requirement. Instead of just hiding sidebar widgets below 768px, we want a custom slide-up sticky bottom filter drawer on mobile search results with saved filter presets.
+[00:02:40] Sarah: Third, we need to ADD a new requirement: whenever a new clinic signs up on our directory, automatically send an outbound webhook event to our HubSpot CRM endpoint so our sales team gets the lead instantly.
+[00:03:25] Alex: Got it—removing AI semantic search, modifying mobile UX into a custom sticky bottom filter drawer, and adding outbound signup webhooks to HubSpot. What's the fourth change?
+[00:03:55] Sarah: Our marketing campaign moved up, so we need to change the expected delivery date from 3 weeks to 2 weeks!
+[00:04:30] Raj: Oh, and one more thing our warehouse partner asked about this morning—totally separate from the website search project, could you also build two-way real-time inventory synchronization with our NetSuite ERP?
+[00:05:10] Alex: I want to flag that clearly: two-way real-time NetSuite ERP inventory sync is outside our agreed website search & UX baseline and requires custom middleware, so we will flag it as out-of-scope for a separate quote. Also, compressing the timeline to 2 weeks while adding a custom mobile drawer introduces schedule risk that our team lead must review and approve.

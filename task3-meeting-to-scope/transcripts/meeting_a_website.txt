@@ -1,0 +1,17 @@
+Meeting: Website Search, Filters & Mobile UX Discovery (Meeting A)
+Date: 2026-10-14
+Participants: Alex (Senior Tech Consultant), Sarah (Client - BrightSmile Local Directory), Raj (Client Ops Lead)
+
+[00:00:15] Alex: Thanks for hopping on today, Sarah and Raj. Walk me through what feels broken on your current directory website and what outcomes matter most this quarter.
+[00:00:42] Sarah: Sure! Our biggest complaint from visitors is that our website search isn't great. Right now they type a word and get a generic list, and it takes too many clicks to narrow down by neighborhood or specialty. We want customers to find providers faster, and we'd like proper search filters—location radius, category, and maybe a price or rating filter.
+[00:01:28] Raj: To add context, we have about 8,500 dentist and clinic listings right now. We don't necessarily need anything crazy for basic category dropdowns if the platform already has settings for that, so please check what's built in before quoting custom work.
+[00:02:05] Alex: Definitely—we always check built-in Brilliant Directories configuration before proposing custom engineering. Sarah, you also mentioned AI earlier in your email?
+[00:02:34] Sarah: Yes! Maybe add AI search as well. For example, if a parent types "affordable pediatric dentist open on Sunday near downtown", we'd love the search bar to understand intent semantically instead of failing on exact keywords. That's a stretch goal if budget allows, or at least let's see what it takes.
+[00:03:20] Alex: Got it. Let's mark semantic AI search separately so we can evaluate feasibility and hours cleanly. What else on the user experience side?
+[00:03:52] Sarah: Mobile experience is rough. On phones, our sidebar widgets push the search results way down below the fold, and visitors bounce before seeing listings. We want mobile visitors to see results right away—either hide the heavy sidebar widgets on mobile or build a cleaner mobile filter bar.
+[00:04:40] Raj: Also, our onboarding team keeps asking for one new profile field: "Years of Clinical Experience" on every member signup and public profile page. Right now members type it into their bio paragraph, which makes it impossible to standardize.
+[00:05:18] Alex: Clear enough. Any brand or header tweaks while we're in there?
+[00:05:40] Sarah: Oh, good catch—we just redesigned our logo SVG and want the header navigation bar to stay sticky when users scroll down search results. Nothing else on design for now.
+[00:06:15] Alex: Let's talk constraints—timeline, budget expectations, and who owns content/approvals on your side.
+[00:06:42] Raj: We have a regional marketing campaign launching in 3 weeks, so our target delivery date is 3 weeks from sign-off. Sarah will provide the final SVG logo file and the exact list of 6 search filter attributes by Friday.
+[00:07:20] Sarah: Confirmed. Also, just to be transparent, we do NOT need a native iOS or Android app right now—strictly mobile web. Let's review the scope and estimate before we approve anything.

@@ -1,0 +1,20 @@
+{
+  "name": "ai-tech-consultant-ui",
+  "version": "1.0.0",
+  "description": "Unified clear web UI for Knowledge Brain, Inbox Agent, and Meeting-to-Scope",
+  "type": "module",
+  "scripts": {
+    "build:client": "tsc -p tsconfig.client.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
+    "start": "npm run build:client && tsx src/server.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

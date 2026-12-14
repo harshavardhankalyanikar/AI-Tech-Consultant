@@ -1,0 +1,14 @@
+Meeting: E-Commerce Checkout, Notifications & Payment Workflow (Meeting B)
+Date: 2026-10-16
+Participants: Alex (Senior Tech Consultant), Marcus (Client - CraftSupply Marketplace), Priya (Client Finance Lead)
+
+[00:00:20] Alex: Thanks Marcus and Priya. Today let's map out your e-commerce checkout changes, notifications, and payment gateway setup.
+[00:00:52] Marcus: Right now we sell single member plans and digital PDF guides, and we want to make sure our Stripe payment gateway is switched from Test Mode to Live Mode with 3D Secure / SCA enabled for European buyers.
+[00:01:35] Priya: And we've had webhooks fail behind Cloudflare before, so verifying live Stripe webhook delivery without 403 errors is a must-have requirement for finance reconciliation.
+[00:02:18] Alex: Understood. What about checkout itself—are you still selling single digital products and plans, or changing the cart behavior?
+[00:02:50] Marcus: We want to expand! Specifically, we want a multi-vendor shopping cart where one customer can buy physical craft kits from three different vendors in a single checkout, with live UPS and FedEx shipping rate calculation and automatic split payouts to each vendor.
+[00:03:45] Alex: That's a major architectural jump compared to single-item digital checkout. Let's check what Brilliant Directories handles natively versus what requires custom engineering or external commerce middleware. What about order notifications?
+[00:04:22] Priya: Two pieces there. First, we want to customize our automated order confirmation email template to include the invoice total and member company name, and make sure emails stop landing in spam using SPF and DKIM.
+[00:04:58] Marcus: Second, vendors want instant WhatsApp and SMS alerts via Twilio whenever an order is placed so they ship faster.
+[00:05:35] Alex: Good—let's separate the built-in email template + SPF/DKIM work from the custom Twilio SMS/WhatsApp webhook integration. Any external dependencies on your side?
+[00:06:05] Priya: Yes: we will provide our live Stripe API keys, DNS access to Cloudflare for SPF/DKIM, and a funded Twilio account if we proceed with SMS alerts. Target go-live is 6 weeks.

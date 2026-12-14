@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tech Consultant — Unified Operations Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">AI Tech Consultant</div>
+      <div class="brand-sub">Shared Knowledge Brain · Inbox Agent · Meeting-to-Scope</div>
+    </div>
+    <div id="health-bar" class="health-bar">Checking services...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="kb">1. Knowledge Brain &amp; Escalations</button>
+    <button class="tab-btn" data-tab="inbox">2. Inbox Agent &amp; 20-Streak Autonomy</button>
+    <button class="tab-btn" data-tab="scope">3. Meeting to Scope &amp; Diff</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: KNOWLEDGE BRAIN -->
+    <section id="tab-kb" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ask the Knowledge Brain (Task 1)</h2>
+          <p class="muted">Hybrid vector + FTS5 search with multimodal screenshots, citations, and honest abstention.</p>
+          <div class="quick-prompts">
+            <button class="chip" data-kb-q="How do I upload my website logo and what size is recommended?">Logo upload</button>
+            <button class="chip" data-kb-q="What button text activates live payments in the Stripe gateway setup screenshot?">Screenshot-only Stripe button</button>
+            <button class="chip" data-kb-q="Why are Stripe webhooks returning 403 errors behind Cloudflare?">Stripe 403 fix</button>
+            <button class="chip warn" data-kb-q="What is the exact price of Enterprise SLA in Japanese Yen for 2027?">Unanswerable (Abstain + Escalate)</button>
+          </div>
+          <div class="row">
+            <input id="kb-question" type="text" placeholder="Ask a product, settings, billing, or troubleshooting question..." />
+            <button id="kb-ask-btn" class="primary">Ask</button>
+          </div>
+          <div id="kb-answer-box" class="output-box muted">Submit a question to inspect grounded citations, screenshots, and usage metrics.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Human Escalations &amp; Daily Ingestion</h2>
+            <div class="btn-group">
+              <button id="kb-live-btn" class="primary">Live Crawl (20 pages)</button>
+              <button id="kb-daily-btn">Run Daily Check</button>
+              <button id="kb-refresh-esc-btn">Refresh</button>
+            </div>
+          </div>
+          <div id="kb-ingestion-status" class="status-strip">Loading ingestion status...</div>
+          <h3>Open &amp; Resolved Escalations</h3>
+          <div id="kb-escalations-list" class="scroll-list">Loading escalations...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INBOX AGENT -->
+    <section id="tab-inbox" class="tab-panel">
+      <div class="grid-inbox">
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Customer Inbox (52+ Emails)</h2>
+            <div class="btn-group">
+              <button id="new-email-toggle-btn">+ New Email</button>
+              <select id="inbox-filter" style="width: auto;">
+                <option value="all">All Splits</option>
+                <option value="held_out">Held-Out Test Split</option>
+                <option value="dev">Dev Split</option>
+              </select>
+            </div>
+          </div>
+          <div id="new-email-form" class="status-strip" style="display: none;">
+            <input id="ne-name" type="text" placeholder="Sender Name" style="margin-bottom:4px;" />
+            <input id="ne-email" type="email" placeholder="sender@example.com" style="margin-bottom:4px;" />
+            <input id="ne-subject" type="text" placeholder="Email Subject" style="margin-bottom:4px;" />
+            <textarea id="ne-body" rows="3" placeholder="Customer email body..." style="margin-bottom:4px;"></textarea>
+            <button id="ne-submit-btn" class="primary">Add Email to Queue</button>
+          </div>
+          <div id="inbox-list" class="scroll-list tall">Loading emails...</div>
+        </div>
+
+        <div class="card">
+          <h2>Draft Review &amp; Grounded Evidence (Task 2)</h2>
+          <div id="inbox-detail" class="output-box muted">Select an email on the left and click "Generate Draft" (calls Task 1 API).</div>
+        </div>
+
+        <div class="card">
+          <h2>Autonomy &amp; Feedback Learning</h2>
+          <p class="muted">20 consecutive unedited approvals unlock eligible categories. High-risk categories stay safety locked.</p>
+          <div id="autonomy-table">Loading autonomy state...</div>
+          <h3>Versioned Prompts</h3>
+          <div id="prompt-versions-box">Loading prompts...</div>
+          <div id="feedback-insights-box" class="status-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MEETING TO SCOPE -->
+    <section id="tab-scope" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Process Client Meeting Transcript (Task 3)</h2>
+          <div class="row">
+            <select id="scope-sample-select">
+              <option value="">-- Load Sample Transcript --</option>
+            </select>
+            <select id="scope-project-select">
+              <option value="">New Project</option>
+            </select>
+          </div>
+          <div class="row">
+            <input id="scope-project-name" type="text" value="BrightSmile Directory Improvements" placeholder="Project Name" />
+            <input id="scope-meeting-label" type="text" value="Meeting A" placeholder="Meeting Label" />
+            <input id="scope-rate" type="number" value="100" min="1" style="max-width: 110px;" title="Hourly Rate" />
+          </div>
+          <textarea id="scope-transcript" rows="10" placeholder="Paste meeting transcript with timestamps and speakers..."></textarea>
+          <div class="row">
+            <button id="scope-process-btn" class="primary">Run 5-Agent Pipeline (Calls Task 1)</button>
+          </div>
+          <h3>Projects &amp; Revisions</h3>
+          <div id="scope-projects-list" class="scroll-list">Loading projects...</div>
+        </div>
+
+        <div class="card">
+          <h2>Scope, Feasibility, Estimates &amp; Approval Gate</h2>
+          <div id="scope-output" class="output-box muted">Process a transcript or select a project revision to review feasibility, Low/Likely/High estimates, follow-up diffs, and approval controls.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/client.js"></script>
+</body>
+</html>
