@@ -1,0 +1,15 @@
+.venv/
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/*.pyc
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.env
+.pytest_cache/
+.git/
+task1-knowledge-brain/data/images/
+task1-knowledge-brain/evaluation/results.csv
+task2-inbox-agent/src/evaluation/results.csv
+task3-meeting-to-scope/evaluation/results.csv

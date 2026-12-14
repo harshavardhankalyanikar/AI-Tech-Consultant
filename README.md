@@ -24,15 +24,22 @@ One shared **Knowledge Brain** API powering two downstream business workflows (*
 
 ---
 
-## One-Command Startup
+## One-Command Startup & Docker Deploy
 
 From the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe run.py
+.\.venv\Scripts\python.exe main.py   # or run.py
 ```
 
-`run.py` builds the UI TypeScript client, starts Task 1 (`8001`), Task 2 (`8002`), Task 3 (`8003`), and the Unified UI (`3000`), verifies `/health` on every service, and shuts all child processes down cleanly on `Ctrl+C`.
+`main.py` builds the UI TypeScript client, starts Task 1 (`8001`), Task 2 (`8002`), Task 3 (`8003`), and the Unified UI (`3000` or `$PORT`), verifies health on every service, and shuts down cleanly on `Ctrl+C` / `SIGTERM`.
+
+**Docker / Cloud Deployment (Render, Railway, Fly.io):**
+
+```powershell
+docker compose up --build
+# or: docker build -t ai-tech-consultant . && docker run -p 3000:3000 --env-file .env ai-tech-consultant
+```
 
 Open **`http://127.0.0.1:3000`** in your browser.
 

@@ -44,13 +44,33 @@ def main() -> None:
     t1_port = os.getenv("TASK1_PORT", "8001")
     t2_port = os.getenv("TASK2_PORT", "8002")
     t3_port = os.getenv("TASK3_PORT", "8003")
-    ui_port = os.getenv("UI_PORT", "3000")
+    ui_port = os.getenv("PORT") or os.getenv("UI_PORT", "3000")
 
-    # Build strict TypeScript UI client first
-    print("Building UI TypeScript client...")
-    subprocess.run([_npm_cmd(), "run", "build:client"], cwd=str(ROOT_DIR / "ui"), check=True)
+    ui_client_js = ROOT_DIR / "ui" / "dist" / "client.js"
+    if not (os.getenv("SKIP_UI_BUILD") == "1" and ui_client_js.exists()):
+        print("Building UI TypeScript client...")
+        subprocess.run([_npm_cmd(), "run", "build:client"], cwd=str(ROOT_DIR / "ui"), check=True)
+
+    task2_dist = ROOT_DIR / "task2-inbox-agent" / "dist" / "index.js"
+    ui_dist = ROOT_DIR / "ui" / "dist" / "server.js"
+    task2_cmd = (
+        ["node", "dist/index.js"]
+        if (os.getenv("USE_COMPILED_JS") == "1" and task2_dist.exists())
+        else [_npx_cmd(), "tsx", "src/index.ts"]
+    )
+    ui_cmd = (
+        ["node", "dist/server.js"]
+        if (os.getenv("USE_COMPILED_JS") == "1" and ui_dist.exists())
+        else [_npx_cmd(), "tsx", "src/server.ts"]
+    )
 
     procs: list[subprocess.Popen] = []
+
+    def _handle_sigterm(_signum: int, _frame: object) -> None:
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _handle_sigterm)
+
     try:
         print("Starting Task 1 (Knowledge Brain - Python)...")
         procs.append(
@@ -64,7 +84,7 @@ def main() -> None:
         print("Starting Task 2 (Inbox Agent - TypeScript)...")
         procs.append(
             subprocess.Popen(
-                [_npx_cmd(), "tsx", "src/index.ts"],
+                task2_cmd,
                 cwd=str(ROOT_DIR / "task2-inbox-agent"),
             )
         )
@@ -82,11 +102,11 @@ def main() -> None:
         print("Starting Unified UI...")
         procs.append(
             subprocess.Popen(
-                [_npx_cmd(), "tsx", "src/server.ts"],
+                ui_cmd,
                 cwd=str(ROOT_DIR / "ui"),
             )
         )
-        wait_healthy(f"http://127.0.0.1:{ui_port}/", "Unified Web UI")
+        wait_healthy(f"http://127.0.0.1:{ui_port}/health", "Unified Web UI")
 
         print(f"\nAll services running! Open http://127.0.0.1:{ui_port} in your browser. Press Ctrl+C to stop.\n")
         while True:

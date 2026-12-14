@@ -9,7 +9,8 @@ const UI_ROOT = path.resolve(__dirname, "..");
 const REPO_ROOT = path.resolve(UI_ROOT, "..");
 dotenv.config({ path: path.join(REPO_ROOT, ".env") });
 
-const UI_PORT = Number(process.env.UI_PORT ?? "3000");
+const UI_PORT = Number(process.env.PORT ?? process.env.UI_PORT ?? "3000");
+const UI_HOST = process.env.UI_HOST ?? "0.0.0.0";
 const TARGETS: Record<string, string> = {
   "/api/kb": `http://127.0.0.1:${process.env.TASK1_PORT ?? "8001"}`,
   "/api/inbox": `http://127.0.0.1:${process.env.TASK2_PORT ?? "8002"}`,
@@ -72,6 +73,11 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  if (urlPath === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ status: "ok", service: "unified-ui", port: UI_PORT }));
+    return;
+  }
   if (urlPath === "/" || urlPath === "/index.html") {
     serveStatic(res, path.join(UI_ROOT, "public", "index.html"), "text/html; charset=utf-8");
     return;
@@ -89,6 +95,6 @@ const server = http.createServer((req, res) => {
   res.end("Not found");
 });
 
-server.listen(UI_PORT, "127.0.0.1", () => {
-  console.log(`Unified UI running at http://127.0.0.1:${UI_PORT}`);
+server.listen(UI_PORT, UI_HOST, () => {
+  console.log(`Unified UI running at http://${UI_HOST}:${UI_PORT}`);
 });
